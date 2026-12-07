@@ -73,15 +73,21 @@
       <div class="pick-card" id="pickCard" role="status" aria-live="polite"></div>
       <div class="hotspot-card" id="hotspotCard" role="dialog" aria-label="细节说明"></div>
       <div class="scroll-loading" id="scrollLoading">正在铺展长卷…</div>
+      <button type="button" class="edge-btn edge-left" id="edgeLeft" aria-label="向左展卷，至卷尾">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="edge-btn edge-right" id="edgeRight" aria-label="向右展卷，至卷首">
+        <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
 
     <div class="scroll-bottom">
-      <div class="minimap" id="minimap" role="slider" tabindex="0" aria-label="长卷位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="minimap" id="minimap" role="img" aria-label="全卷缩略图，点击可跳转">
         <img src="assets/scroll/overview.jpg" alt="" draggable="false">
         <div class="minimap-ticks" id="minimapTicks"></div>
         <div class="minimap-view" id="minimapView"></div>
       </div>
-      <p class="scroll-hint" id="scrollHint">向下滚动，或按 ← → 键展卷；点击朱点查看细节</p>
+      <p class="scroll-hint" id="scrollHint">点击左右两侧按钮展卷；点击朱点查看细节</p>
     </div>
   </div>
 </section>

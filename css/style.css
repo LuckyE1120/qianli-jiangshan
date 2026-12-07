@@ -353,13 +353,12 @@ a {
 
 .scroll {
   position: relative;
-  height: 620vh;
+  height: 100vh;
   background: var(--night);
 }
 
 .scroll-sticky {
-  position: sticky;
-  top: 0;
+  position: relative;
   height: 100vh;
   padding-top: var(--nav-h);
   display: grid;
@@ -694,6 +693,46 @@ a {
   pointer-events: none;
 }
 
+.edge-btn {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 76px;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4ecd9;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.edge-left {
+  left: 0;
+  background-image: linear-gradient(to right, rgba(13, 11, 9, 0.62), rgba(13, 11, 9, 0.22) 45%, rgba(13, 11, 9, 0));
+}
+
+.edge-right {
+  right: 0;
+  background-image: linear-gradient(to left, rgba(13, 11, 9, 0.62), rgba(13, 11, 9, 0.22) 45%, rgba(13, 11, 9, 0));
+}
+
+.edge-btn:hover,
+.edge-btn:focus-visible {
+  background-color: rgba(13, 11, 9, 0.45);
+  color: #fff;
+}
+
+.edge-btn:disabled {
+  opacity: 0.22;
+  cursor: default;
+  background-color: transparent;
+}
+
 .scroll-bottom {
   position: absolute;
   left: 0;
@@ -715,7 +754,6 @@ a {
   border-radius: 3px;
   overflow: hidden;
   cursor: pointer;
-  touch-action: none;
   background: #0d0b09;
 }
 
@@ -1493,6 +1531,10 @@ a {
 
   .scroll-bottom {
     padding: 8px 12px 10px;
+  }
+
+  .edge-btn {
+    width: 46px;
   }
 
   .minimap {

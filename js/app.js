@@ -11,6 +11,10 @@
 
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  var HINT_DEFAULT = "点击左右两侧按钮展卷；点击朱点查看细节";
+  var HINT_PICK = "点击画面取色；再次点击「取色」退出";
+  var PAN_DURATION = 560;
+
   function $(id) {
     return document.getElementById(id);
   }
@@ -33,7 +37,6 @@
   window.addEventListener("scroll", onNavScroll, { passive: true });
   onNavScroll();
 
-  var section = $("scroll");
   var stage = $("scrollStage");
   var track = $("scrollTrack");
   var loupe = $("loupe");
@@ -50,6 +53,8 @@
   var btnLoupe = $("btnLoupe");
   var btnPick = $("btnPick");
   var btnAuto = $("btnAuto");
+  var edgeLeft = $("edgeLeft");
+  var edgeRight = $("edgeRight");
   var hint = $("scrollHint");
 
   var detailByKey = {};
@@ -66,17 +71,15 @@
     trackW: 0,
     stageW: 0,
     stageH: 0,
-    sectionTop: 0,
-    panRange: 1,
     p: 0,
+    targetP: 0,
+    animating: false,
+    animRaf: 0,
     loupeOn: false,
     pickOn: false,
     autoOn: false,
     autoRaf: 0,
-    activeHotspot: null,
-    cardLocked: false,
-    navX: null,
-    navUntil: 0
+    activeHotspot: null
   };
 
   var tileEls = [];
@@ -168,46 +171,68 @@
       h.el.style.top = h.y * state.scale + "px";
     });
 
-    var rect = section.getBoundingClientRect();
-    state.sectionTop = rect.top + window.scrollY;
-    state.panRange = Math.max(1, section.offsetHeight - window.innerHeight);
-    applyPan();
-  }
-
-  function panFromScroll() {
-    var raw = (window.scrollY - state.sectionTop) / state.panRange;
-    return clamp(raw, 0, 1);
+    setP(state.p);
   }
 
   function txFromP(p) {
     return -(state.trackW - state.stageW) * (1 - p);
   }
 
-  function applyPan() {
-    state.p = panFromScroll();
+  function panSpan() {
+    return Math.max(1, state.trackW - state.stageW);
+  }
+
+  function stepP() {
+    return (state.stageW * 0.85) / panSpan();
+  }
+
+  function setP(p) {
+    state.p = clamp(p, 0, 1);
     track.style.transform = "translate3d(" + txFromP(state.p) + "px,0,0)";
     updateHud();
     syncCard();
+    edgeLeft.disabled = state.p >= 0.999;
+    edgeRight.disabled = state.p <= 0.001;
   }
 
-  function syncCard() {
-    if (!state.activeHotspot || !hotspotCard.classList.contains("is-open")) return;
-    var h = state.activeHotspot;
-    var sx = h.x * state.scale + txFromP(state.p);
-    if (state.cardLocked) {
-      positionCard();
-      return;
-    }
-    if (sx < -30 || sx > state.stageW + 30) {
-      closeHotspot();
-      return;
-    }
-    positionCard();
+  function oxFromP(p) {
+    return (state.stageW / 2 - txFromP(p)) / state.scale;
   }
 
-  function viewCenterOx() {
-    var tx = txFromP(state.p);
-    return (state.stageW / 2 - tx) / state.scale;
+  function currentTargetP() {
+    return state.animating ? state.targetP : state.p;
+  }
+
+  function cancelAnim() {
+    window.cancelAnimationFrame(state.animRaf);
+    state.animating = false;
+  }
+
+  function animateTo(p, done) {
+    var target = clamp(p, 0, 1);
+    state.targetP = target;
+    if (prefersReduced || Math.abs(target - state.p) < 0.0005) {
+      cancelAnim();
+      setP(target);
+      if (done) done();
+      return;
+    }
+    window.cancelAnimationFrame(state.animRaf);
+    state.animating = true;
+    var startP = state.p;
+    var startT = performance.now();
+    function step(now) {
+      var t = clamp((now - startT) / PAN_DURATION, 0, 1);
+      var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      setP(startP + (target - startP) * eased);
+      if (t < 1) {
+        state.animRaf = window.requestAnimationFrame(step);
+      } else {
+        state.animating = false;
+        if (done) done();
+      }
+    }
+    state.animRaf = window.requestAnimationFrame(step);
   }
 
   function partAt(ox) {
@@ -237,7 +262,7 @@
   }
 
   function updateHud() {
-    var ox = viewCenterOx();
+    var ox = oxFromP(state.p);
     var part = partAt(ox);
     var m = metersAt(ox);
     var posText = part.name;
@@ -251,25 +276,27 @@
     var left = 1 - state.p - viewW;
     minimapView.style.width = viewW * 100 + "%";
     minimapView.style.left = clamp(left, 0, 1 - viewW) * 100 + "%";
-    minimap.setAttribute("aria-valuenow", String(Math.round(state.p * 100)));
 
     loadTilesAround(tileIndexAt(ox), 2);
   }
 
-  function scrollToP(p, smooth) {
-    var top = state.sectionTop + clamp(p, 0, 1) * state.panRange;
-    window.scrollTo({ top: top, behavior: smooth && !prefersReduced ? "smooth" : "auto" });
-  }
-
   function pForTrackX(ox, screenOffset) {
-    var denom = state.trackW - state.stageW;
-    if (denom <= 0) return 0;
-    return clamp(1 - (ox * state.scale - screenOffset) / denom, 0, 1);
+    return clamp(1 - (ox * state.scale - screenOffset) / panSpan(), 0, 1);
   }
 
-  function openHotspot(h, recenter, locked) {
+  function syncCard() {
+    if (!state.activeHotspot || !hotspotCard.classList.contains("is-open")) return;
+    var h = state.activeHotspot;
+    var sx = h.x * state.scale + txFromP(state.p);
+    if (sx < -30 || sx > state.stageW + 30) {
+      closeHotspot();
+      return;
+    }
+    positionCard();
+  }
+
+  function openHotspot(h, recenter) {
     state.activeHotspot = h;
-    state.cardLocked = !!locked;
     hotspots.forEach(function (o) {
       o.el.classList.toggle("is-active", o === h);
     });
@@ -302,21 +329,24 @@
     hotspotCard.classList.add("is-open");
 
     if (recenter) {
-      state.navX = h.x;
-      state.navUntil = performance.now() + 3000;
-      scrollToP(pForTrackX(h.x, state.stageW * 0.5), true);
-      afterScrollSettled(function () {
-        state.navX = null;
-        state.navUntil = 0;
-      }, 3000);
+      setAuto(false);
+      animateTo(pForTrackX(h.x, state.stageW * 0.5));
     }
     positionCard();
+  }
+
+  function closeHotspot() {
+    hotspotCard.classList.remove("is-open");
+    hotspots.forEach(function (o) {
+      o.el.classList.remove("is-active");
+    });
+    state.activeHotspot = null;
   }
 
   function positionCard() {
     if (!state.activeHotspot || !hotspotCard.classList.contains("is-open")) return;
     var h = state.activeHotspot;
-    var tx = txFromP(panFromScroll());
+    var tx = txFromP(state.p);
     var sx = h.x * state.scale + tx;
     var sy = h.y * state.scale;
     var cardW = hotspotCard.offsetWidth || 300;
@@ -329,17 +359,8 @@
     hotspotCard.style.top = top + "px";
   }
 
-  function closeHotspot() {
-    hotspotCard.classList.remove("is-open");
-    state.cardLocked = false;
-    hotspots.forEach(function (o) {
-      o.el.classList.remove("is-active");
-    });
-    state.activeHotspot = null;
-  }
-
   function stepHotspot(dir) {
-    var ox = performance.now() < state.navUntil && state.navX != null ? state.navX : viewCenterOx();
+    var ox = oxFromP(currentTargetP());
     var list = hotspots;
     var target = null;
     if (dir > 0) {
@@ -360,37 +381,10 @@
       if (!target) target = list[0];
     }
     closeHotspot();
-    state.navX = target.x;
-    state.navUntil = performance.now() + 3000;
-    scrollToP(pForTrackX(target.x, state.stageW * 0.5), true);
-    openHotspot(target, false, true);
-    afterScrollSettled(function () {
-      state.navX = null;
-      state.navUntil = 0;
-      state.cardLocked = false;
-      syncCard();
-    }, 3000);
-  }
-
-  function afterScrollSettled(fn, maxWait) {
-    if (prefersReduced) {
-      fn();
-      return;
-    }
-    var start = performance.now();
-    var last = window.scrollY;
-    var stable = 0;
-    function check() {
-      var now = window.scrollY;
-      stable = Math.abs(now - last) < 0.5 ? stable + 1 : 0;
-      last = now;
-      if (stable >= 10 || performance.now() - start > maxWait) {
-        fn();
-        return;
-      }
-      window.requestAnimationFrame(check);
-    }
-    window.requestAnimationFrame(check);
+    setAuto(false);
+    animateTo(pForTrackX(target.x, state.stageW * 0.5), function () {
+      openHotspot(target, false);
+    });
   }
 
   btnPrev.addEventListener("click", function () {
@@ -414,11 +408,7 @@
     stage.classList.toggle("has-pick", on);
     if (!on) pickCard.classList.remove("is-on");
     if (on && state.loupeOn) setLoupe(false);
-    if (on) {
-      hint.textContent = "点击画面取色；再次点击「取色」退出";
-    } else {
-      hint.textContent = "向下滚动，或按 ← → 键展卷；点击朱点查看细节";
-    }
+    hint.textContent = on ? HINT_PICK : HINT_DEFAULT;
   }
 
   btnLoupe.addEventListener("click", function () {
@@ -435,19 +425,17 @@
       window.cancelAnimationFrame(state.autoRaf);
       return;
     }
+    cancelAnim();
     var last = performance.now();
     function tick(now) {
       if (!state.autoOn) return;
       var dt = now - last;
       last = now;
-      var target = window.scrollY + dt * 0.12;
-      var end = state.sectionTop + state.panRange;
-      if (target >= end) {
-        window.scrollTo(0, end);
+      setP(state.p + dt * 0.000018);
+      if (state.p >= 1) {
         setAuto(false);
         return;
       }
-      window.scrollTo(0, target);
       state.autoRaf = window.requestAnimationFrame(tick);
     }
     state.autoRaf = window.requestAnimationFrame(tick);
@@ -457,7 +445,54 @@
     setAuto(!state.autoOn);
   });
 
-  window.addEventListener("scroll", applyPan, { passive: true });
+  function bindEdge(btn, dir) {
+    var holdTimer = 0;
+    var repeatRaf = 0;
+    var repeating = false;
+
+    function stop() {
+      window.clearTimeout(holdTimer);
+      window.cancelAnimationFrame(repeatRaf);
+    }
+
+    btn.addEventListener("pointerdown", function (ev) {
+      if (ev.button != null && ev.button !== 0) return;
+      stop();
+      holdTimer = window.setTimeout(function () {
+        repeating = true;
+        setAuto(false);
+        cancelAnim();
+        var last = performance.now();
+        (function loop(now) {
+          var dt = now - last;
+          last = now;
+          setP(state.p + dir * stepP() * (dt / 620));
+          if ((dir > 0 && state.p >= 1) || (dir < 0 && state.p <= 0)) {
+            repeating = false;
+            return;
+          }
+          repeatRaf = window.requestAnimationFrame(loop);
+        })(last);
+      }, 360);
+    });
+
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (name) {
+      btn.addEventListener(name, stop);
+    });
+
+    btn.addEventListener("click", function () {
+      if (repeating) {
+        repeating = false;
+        return;
+      }
+      setAuto(false);
+      animateTo(currentTargetP() + dir * stepP());
+    });
+  }
+
+  bindEdge(edgeLeft, 1);
+  bindEdge(edgeRight, -1);
+
   window.addEventListener("resize", function () {
     measure();
     positionCard();
@@ -476,16 +511,12 @@
     var idx = tileIndexAt(ox);
     var tile = TILES[idx];
     loadTile(idx);
-    var M = 3;
+    var M = 4;
     var L = loupe.offsetWidth || 200;
     loupe.style.backgroundImage = "url(" + tile.src + ")";
-    loupe.style.backgroundSize =
-      tile.w * state.scale * M + "px " + IMG_H * state.scale * M + "px";
+    loupe.style.backgroundSize = tile.w * state.scale * M + "px " + IMG_H * state.scale * M + "px";
     loupe.style.backgroundPosition =
-      -((ox - tile.x) * state.scale * M - L / 2) +
-      "px " +
-      -(oy * state.scale * M - L / 2) +
-      "px";
+      -((ox - tile.x) * state.scale * M - L / 2) + "px " + -(oy * state.scale * M - L / 2) + "px";
     loupe.style.transform = "translate3d(" + (sx - L / 2) + "px," + (sy - L / 2) + "px,0)";
     loupe.classList.add("is-on");
   });
@@ -538,49 +569,13 @@
     return clamp(frac - viewW / 2, 0, 1);
   }
 
-  var dragging = false;
-  minimap.addEventListener("pointerdown", function (ev) {
-    dragging = true;
-    minimap.setPointerCapture(ev.pointerId);
-    scrollToP(minimapP(ev.clientX), false);
-  });
-  minimap.addEventListener("pointermove", function (ev) {
-    if (!dragging) return;
-    scrollToP(minimapP(ev.clientX), false);
-  });
-  minimap.addEventListener("pointerup", function () {
-    dragging = false;
-  });
-  minimap.addEventListener("keydown", function (ev) {
-    if (ev.key === "ArrowLeft") {
-      ev.preventDefault();
-      scrollToP(state.p - 0.02, false);
-    } else if (ev.key === "ArrowRight") {
-      ev.preventDefault();
-      scrollToP(state.p + 0.02, false);
-    } else if (ev.key === "Home") {
-      ev.preventDefault();
-      scrollToP(0, false);
-    } else if (ev.key === "End") {
-      ev.preventDefault();
-      scrollToP(1, false);
-    }
+  minimap.addEventListener("click", function (ev) {
+    setAuto(false);
+    animateTo(minimapP(ev.clientX));
   });
 
   document.addEventListener("keydown", function (ev) {
-    var rect = section.getBoundingClientRect();
-    var inView = rect.top < window.innerHeight * 0.5 && rect.bottom > window.innerHeight * 0.5;
-    if (!inView) return;
-    var tag = (ev.target && ev.target.tagName) || "";
-    if (tag === "INPUT" || tag === "TEXTAREA") return;
-    if (ev.target === minimap) return;
-    if (ev.key === "ArrowLeft") {
-      ev.preventDefault();
-      scrollToP(state.p - 0.015, false);
-    } else if (ev.key === "ArrowRight") {
-      ev.preventDefault();
-      scrollToP(state.p + 0.015, false);
-    } else if (ev.key === "Escape") {
+    if (ev.key === "Escape") {
       closeHotspot();
       closeLightbox();
     }
