@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>千里江山图 · 北宋 王希孟</title>
+<meta name="description" content="北宋王希孟《千里江山图》数字展卷：十二米青绿山水长卷，可横向展阅、局部放大、细看题跋与钤印。">
+<meta name="theme-color" content="#13110e">
+<link rel="preload" as="image" href="assets/scroll/overview.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#scroll">跳到长卷</a>
+
+<header class="nav" id="nav">
+  <a class="nav-brand" href="#top">千里江山图</a>
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#scroll">展卷</a>
+    <a href="#six">六段</a>
+    <a href="#details">细看</a>
+    <a href="#pigment">青绿</a>
+    <a href="#inscriptions">题跋</a>
+    <a href="#seals">钤印</a>
+    <a href="#lineage">流传</a>
+    <a href="#myths">辨误</a>
+    <a href="#sources">来源</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="hero-band" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-kicker">北宋 · 政和三年（1113）前后</p>
+    <h1 class="hero-title">千里江山图</h1>
+    <p class="hero-by">王希孟 绘</p>
+    <p class="hero-lede">十八岁的宫廷画学生，得宋徽宗亲授笔法，不到半年画成此卷。<br>绢本设色，纵 51.5 厘米、横 1191.5 厘米，是宋代最长的山水画卷。</p>
+    <ul class="hero-meta">
+      <li><span>材质</span>绢本设色（青绿山水）</li>
+      <li><span>尺寸</span>纵 51.5 cm × 横 1191.5 cm</li>
+      <li><span>收藏</span>北京故宫博物院</li>
+      <li><span>著录</span>《石渠宝笈·初编》上等余一</li>
+    </ul>
+    <a class="hero-cta" href="#scroll">
+      <span>向下展卷</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+  <p class="hero-note">图像为 Wikimedia Commons 公有领域扫描件，含引首、隔水、画心与拖尾。</p>
+</section>
+
+<section class="scroll" id="scroll" aria-label="长卷展阅">
+  <div class="scroll-sticky" id="scrollSticky">
+    <div class="scroll-top">
+      <div class="scroll-readout">
+        <span class="readout-pos" id="readoutPos">卷首</span>
+        <span class="readout-name" id="readoutName">引首与前隔水</span>
+      </div>
+      <div class="scroll-tools" role="group" aria-label="展阅工具">
+        <button type="button" class="tool" id="btnPrev" aria-label="上一处">‹</button>
+        <button type="button" class="tool" id="btnNext" aria-label="下一处">›</button>
+        <button type="button" class="tool tool-text" id="btnLoupe" aria-pressed="false">放大镜</button>
+        <button type="button" class="tool tool-text" id="btnPick" aria-pressed="false">取色</button>
+        <button type="button" class="tool tool-text" id="btnAuto" aria-pressed="false">自动展卷</button>
+      </div>
+    </div>
+
+    <div class="scroll-stage" id="scrollStage">
+      <div class="scroll-track" id="scrollTrack"></div>
+      <div class="loupe" id="loupe" aria-hidden="true"></div>
+      <div class="pick-card" id="pickCard" role="status" aria-live="polite"></div>
+      <div class="hotspot-card" id="hotspotCard" role="dialog" aria-label="细节说明"></div>
+      <div class="scroll-loading" id="scrollLoading">正在铺展长卷…</div>
+    </div>
+
+    <div class="scroll-bottom">
+      <div class="minimap" id="minimap" role="slider" tabindex="0" aria-label="长卷位置" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <img src="assets/scroll/overview.jpg" alt="" draggable="false">
+        <div class="minimap-ticks" id="minimapTicks"></div>
+        <div class="minimap-view" id="minimapView"></div>
+      </div>
+      <p class="scroll-hint" id="scrollHint">向下滚动，或按 ← → 键展卷；点击朱点查看细节</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="six">
+  <div class="wrap">
+    <p class="eyebrow">构图</p>
+    <h2 class="h2">六段山水，步移景异</h2>
+    <p class="lead">长卷采用多点透视，景物大致分为六段，各段以山体为主要表现对象，段间或以长桥相连、或以流水沟通，既相对独立又相互关联。</p>
+    <ol class="six-grid">
+      <li><span class="six-num">一</span><p>两组高低错落的山峦以木桥相连，远处江面平远开阔。</p></li>
+      <li><span class="six-num">二</span><p>山势渐起，山体参差交互，山路曲折，水流蜿蜒，村居隐于山间。</p></li>
+      <li><span class="six-num">三</span><p>山势渐高，与第二段以长桥廊相连，群山连绵，水岸蜿蜒，主山之间山路蜿蜒至深处。</p></li>
+      <li><span class="six-num">四</span><p>高山耸立，山峦层叠，瀑布悬垂。</p></li>
+      <li><span class="six-num">五</span><p>山势逐渐回落，山间烟雾迷迷茫茫。</p></li>
+      <li><span class="six-num">六</span><p>卷尾山势又渐起，与卷首群山遥相呼应，开阔江面与卷首相连，形成循环之势。</p></li>
+    </ol>
+    <p class="footnote">「分为六段」据故宫博物院的说明，各段描述据中国园林博物馆的公开导赏。分界位置为约略示意，长卷并无实际界标。</p>
+  </div>
+</section>
+
+<section class="section section-dark" id="details">
+  <div class="wrap">
+    <p class="eyebrow">细看</p>
+    <h2 class="h2">局部放大</h2>
+    <p class="lead">从扫描件中截取的十五处局部。点击可放大查看。</p>
+    <div class="detail-grid" id="detailGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="pigment">
+  <div class="wrap">
+    <p class="eyebrow">画法</p>
+    <h2 class="h2">青绿设色</h2>
+    <div class="pigment-intro">
+      <p>此卷以淡墨与赭石铺垫，再用石青（蓝铜矿）、石绿（孔雀石）制成的矿物颜料覆盖山顶，并晕染水面，水天交界处皆施赭色。山石勾皴有力，设色雄丽。</p>
+      <p>皴擦笔法用得不多。乾隆题诗所谓「三唐法总弗多皴」，即指其承唐代青绿山水一路而少皴擦。</p>
+    </div>
+
+    <div class="pigment-row">
+      <div class="swatch" style="--c:#1f4f79"><b>石青</b><span>蓝铜矿</span><em>山顶罩染</em></div>
+      <div class="swatch" style="--c:#3c7a5e"><b>石绿</b><span>孔雀石</span><em>山体铺色</em></div>
+      <div class="swatch" style="--c:#8d5a37"><b>赭石</b><span>土色</span><em>打底、水天交界</em></div>
+      <div class="swatch" style="--c:#221f1a"><b>墨</b><span>淡墨</span><em>勾勒、铺垫</em></div>
+      <div class="swatch" style="--c:#a8322a"><b>朱砂</b><span>印泥</span><em>鉴藏印</em></div>
+      <div class="swatch swatch-muted" style="--c:#c9a94e"><b>藤黄</b><span>植物颜料</span><em>青绿常备，本卷未载</em></div>
+    </div>
+    <p class="footnote">前五项为本卷著录或画面可见的颜料；藤黄为青绿山水常见配料，所据资料未载其用于本卷，列出以备参考。</p>
+
+    <h3 class="h3">全卷色谱</h3>
+    <p class="lead">从扫描件中聚类出的 48 种主色，按色相归入绢色、赭石、石绿、石青、墨五类。占比为全卷面积比例，仅供参考。其中占比最大的赭褐色，既来自绢地本身，也来自赭石打底；石青与石绿合计约一成半，集中在山体之上。</p>
+    <div class="palette-bar" id="paletteBar" role="img" aria-label="全卷色谱分布"></div>
+    <div class="palette-legend" id="paletteLegend"></div>
+    <p class="footnote">归类由程序按色相自动完成，并非对颜料成分的检测结论；朱砂印泥因面积过小，未进入主色。</p>
+  </div>
+</section>
+
+<section class="section section-dark" id="inscriptions">
+  <div class="wrap">
+    <p class="eyebrow">题跋</p>
+    <h2 class="h2">卷上的三段文字</h2>
+    <p class="lead">全卷计有乾隆御题诗（卷首）、蔡京题跋（后隔水）、元代溥光题跋（拖尾）三处。释文据《石渠宝笈·初编》与故宫博物院公布文本，异文一并注明。</p>
+
+    <article class="insc">
+      <figure class="insc-fig"><img src="assets/detail/caijing.jpg" alt="蔡京题跋局部" loading="lazy"></figure>
+      <div class="insc-body">
+        <h3 class="h3">蔡京题跋 <small>后隔水 · 行书</small></h3>
+        <blockquote class="vtext" lang="zh-Hant">政和三年閏四月一日賜。希孟年十八歲，昔在畫學為生徒，召入禁中文書庫，數以畫獻，未甚工。上知其性可教，遂誨諭之，親授其法。不逾半歲，乃以此圖進。上嘉之，因以賜臣京，謂天下士在作之而已。</blockquote>
+        <p class="insc-note">这段跋是了解作者的唯一原始材料：希孟时年十八岁，原为画学学生，召入禁中文书库，宋徽宗「亲授其法」，不到半年完成此图，徽宗将它赐给了蔡京。</p>
+        <details class="insc-var">
+          <summary>异文与疑点</summary>
+          <ul>
+            <li>日期：卷上作「閏四月<b>一</b>日」，《石渠宝笈》著录同；今人释文多作「閏四月<b>八</b>日」。</li>
+            <li>末句：卷上作「天下<b>士</b>在作之而已」，《石渠宝笈》同；今人释文多作「天下<b>事</b>」。</li>
+            <li>蔡京跋仅写「希孟」，未言姓氏。「王」姓始见于清初梁清标的题签与宋荦《论画绝句》。</li>
+            <li>该跋纸张明显窄于画作，且有半印，学者怀疑是后人裱入。</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="insc">
+      <figure class="insc-fig"><img src="assets/detail/qianlong-poem.jpg" alt="乾隆御题诗局部" loading="lazy"></figure>
+      <div class="insc-body">
+        <h3 class="h3">乾隆御题诗 <small>卷首 · 行书 · 乾隆三十一年（1766）丙午新正月</small></h3>
+        <blockquote class="vtext" lang="zh-Hant">江山千里望無垠，元氣淋漓運以神。<br>北宋院誠鮮二本，三唐法總弗多皴。<br>可驚當世王和趙，已訝一堂君若臣。<br>曷不自思作人者，爾時調鼎作何人。<br>丙午新正月御題。</blockquote>
+        <p class="insc-note">此诗未载入《石渠宝笈·初编》——初编成于 1745 年，而题诗作于 1766 年。画名「千里江山图」正是《石渠宝笈》据诗中「江山千里望无垠」一句所定。</p>
+        <details class="insc-var">
+          <summary>异文</summary>
+          <ul>
+            <li>首句：卷上与故宫博物院释文作「<b>江山千里</b>望无垠」；另有「<b>千里江山</b>望无垠」一说。</li>
+            <li>第三句：卷上作「三唐法<b>總</b>弗多皴」，另有「法<b>從</b>」之说。</li>
+            <li>第五句：卷上作「已<b>訝</b>一堂君<b>若</b>臣」，另有「已<b>評</b>」「君<b>與</b>臣」之说。</li>
+            <li>第六句：卷上作「<b>曷</b>不自思」，另有「<b>易</b>不自思」之说。</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="insc">
+      <figure class="insc-fig"><img src="assets/detail/puguang.jpg" alt="溥光题跋局部" loading="lazy"></figure>
+      <div class="insc-body">
+        <h3 class="h3">溥光题跋 <small>拖尾 · 元 · 大德七年（1303）冬十二月</small></h3>
+        <blockquote class="vtext" lang="zh-Hant">予自志學之歲，獲睹此卷，迄今已僅百過。其功夫巧密處，心目尚有不能周遍者，所謂一回拈出一回新也。又其設色鮮明，布置宏遠，使王晉卿、趙千里見之，亦當短氣。在古今丹青小景中，自可獨步千載，殆衆星之孤月耳。具眼知音之士，必以予言為不妄云。大德七年冬十二月哉生魄，昭文館大學士雪菴溥光謹題。</blockquote>
+        <p class="insc-note">溥光，元代头陀教宗师、昭文馆大学士，诗书画兼善。他自称从少年时代起屡次观看此卷，「一回拈出一回新」。</p>
+        <details class="insc-var">
+          <summary>异文与辨正</summary>
+          <ul>
+            <li>《石渠宝笈》称「<b>金</b>溥光」，但落款「大德七年」是元成宗年号；现代研究一律定为<b>元</b>代，著录有误。</li>
+            <li>「迄今已<b>僅</b>百過」，《石渠宝笈》同；另有「已<b>近</b>百過」之说。</li>
+            <li>「亦當<b>短氣</b>」，另有「亦當<b>疑矣</b>」之说。</li>
+            <li>溥光把十余米的长卷称作「丹青小景」，有人据此怀疑此跋未必属于本卷。</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="seals">
+  <div class="wrap">
+    <p class="eyebrow">钤印</p>
+    <h2 class="h2">九百年递藏的痕迹</h2>
+    <p class="lead">卷上印鉴分属南宋内府、清初梁清标与清内府三方。以下印文据《石渠宝笈·初编》与故宫博物院著录。</p>
+
+    <div class="seal-cols">
+      <div class="seal-group">
+        <h3 class="h3">清内府鉴藏印</h3>
+        <p class="seal-note">乾隆内府在本卷钤印 11 方，时间跨度长达 50 年。故宫博物院著录的印文有：</p>
+        <ul class="seal-list">
+          <li class="seal zhu">石渠宝笈</li>
+          <li class="seal zhu">石渠继鉴</li>
+          <li class="seal zhu">乾隆御览之宝</li>
+          <li class="seal zhu">御书房鉴藏宝</li>
+          <li class="seal zhu">三希堂精鉴玺</li>
+          <li class="seal bai">宜子孙</li>
+          <li class="seal zhu">古稀天子之宝</li>
+          <li class="seal bai">犹日孜孜</li>
+          <li class="seal zhu">五福五代堂古稀天子宝</li>
+          <li class="seal zhu">太上皇帝之宝</li>
+          <li class="seal zhu">八徵耄念之宝</li>
+          <li class="seal zhu">嘉庆御览之宝</li>
+          <li class="seal zhu">宣统御览之宝</li>
+          <li class="seal zhu">宣统鉴赏</li>
+          <li class="seal zhu">无逸斋精鉴玺</li>
+        </ul>
+      </div>
+      <div class="seal-group">
+        <h3 class="h3">梁清标鉴藏印</h3>
+        <p class="seal-note">梁清标（1620–1691）在引首、前后隔水、画心与拖尾均钤有收藏印，并加钤骑缝章。</p>
+        <ul class="seal-list">
+          <li class="seal zhu">蕉林书屋</li>
+          <li class="seal bai">蕉林鉴定</li>
+          <li class="seal zhu">苍岩子</li>
+          <li class="seal bai">梁清标印</li>
+          <li class="seal bai">观其大略</li>
+          <li class="seal zhu">玉立氏</li>
+          <li class="seal neutral">蕉林收藏</li>
+          <li class="seal neutral">蕉林秘玩</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="h3">《石渠宝笈》著录的钤印位置</h3>
+    <div class="table-scroll">
+      <table class="seal-table">
+        <thead><tr><th>部位</th><th>印文</th></tr></thead>
+        <tbody>
+          <tr><td>引首</td><td>「蕉林收藏」一印</td></tr>
+          <tr><td>前隔水</td><td>「蕉林书屋」「苍岩子」「蕉林鉴定」</td></tr>
+          <tr><td>卷前（画心前部）</td><td>「缉熙殿宝」一玺（南宋理宗）、「梁清标印」、「蕉林」</td></tr>
+          <tr><td>卷后（画心后部）</td><td>一印漫漶不可识</td></tr>
+          <tr><td>后隔水</td><td>「梁清标印」「河北棠村」；押缝有「安定」「冶溪渔隐」</td></tr>
+          <tr><td>拖尾（溥光跋前）</td><td>「梁清标印」「玉立氏」</td></tr>
+          <tr><td>拖尾（溥光跋后）</td><td>「苍岩子」「蕉林秘玩」「观其大略」</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="seal-shots">
+      <figure><img src="assets/detail/seals-head.jpg" alt="画心起首处的鉴藏印群" loading="lazy"><figcaption>画心起首处的印群</figcaption></figure>
+      <figure><img src="assets/detail/seals-tail.jpg" alt="画心末端上方的鉴藏印群" loading="lazy"><figcaption>画心末端上方的印群</figcaption></figure>
+      <figure><img src="assets/detail/mount-head.jpg" alt="前隔水与引首上的鉴藏印" loading="lazy"><figcaption>前隔水与引首上的印</figcaption></figure>
+    </div>
+    <p class="footnote">印文排列为示意，并非原印的篆刻样式；未注明朱白文者以灰框表示。上方三图中的具体印鉴归属，需以故宫博物院著录为准。「八徵耄念之宝」在故宫专题页中作「八徵髦念之宝」。</p>
+  </div>
+</section>
+
+<section class="section section-dark" id="lineage">
+  <div class="wrap">
+    <p class="eyebrow">流传</p>
+    <h2 class="h2">九百年，五次进宫</h2>
+    <p class="lead">此卷三次装裱、五次进入皇家收藏，中间散落民间数百年。</p>
+    <ol class="timeline">
+      <li><span class="tl-year">1113</span><div><h3>政和三年闰四月</h3><p>宋徽宗将此图赐予蔡京，蔡京于后隔水题跋。</p></div></li>
+      <li><span class="tl-year">1126</span><div><h3>靖康之变</h3><p>蔡京被钦宗废黜、家产查抄；金军破汴时，此卷在开封散轶。</p></div></li>
+      <li><span class="tl-year">南宋</span><div><h3>理宗朝重裱</h3><p>再次入宫，理宗敕令重裱修复，卷首钤「缉熙殿宝」。</p></div></li>
+      <li><span class="tl-year">1303</span><div><h3>元 · 大德七年</h3><p>流落宫外，为元代高僧溥光所藏并题跋。</p></div></li>
+      <li><span class="tl-year">清初</span><div><h3>梁清标收藏</h3><p>梁清标自题外签「王希孟千里江山图」，第三次装裱，钤多方收藏印。宋荦《论画绝句》始称希孟姓「王」。</p></div></li>
+      <li><span class="tl-year">1745</span><div><h3>《石渠宝笈·初编》著录</h3><p>入清内府，著录为「宋王希孟千里江山图一卷」，等级「上等余一」。</p></div></li>
+      <li><span class="tl-year">1766</span><div><h3>乾隆题诗</h3><p>乾隆三十一年丙午新正月，于卷首题七律一首。此后数十年间乾隆内府陆续钤印 11 方。</p></div></li>
+      <li><span class="tl-year">1922</span><div><h3>溥仪盗出紫禁城</h3><p>11 月 25 日，溥仪以「赏赐溥杰」名义将此卷盗出宫外（编号「永字五十一号」），先存天津租界，后运至长春伪满皇宫小白楼。</p></div></li>
+      <li><span class="tl-year">1945</span><div><h3>小白楼散佚</h3><p>抗战胜利，溥仪出逃，伪满洲国宪兵、国兵哄抢小白楼书画，此卷亦在其中。</p></div></li>
+      <li><span class="tl-year">1950s</span><div><h3>回归故宫</h3><p>经天津、北京琉璃厂辗转，由靳蕴青售予文化部文物事业管理局，拨交故宫博物院。拨交年份有 1952 年与 1953 年两说。</p></div></li>
+    </ol>
+    <p class="footnote">明代递藏环节在故宫与《石渠宝笈》著录中均缺载；项元汴是否收藏过此卷，未见可靠来源。</p>
+  </div>
+</section>
+
+<section class="section" id="myths">
+  <div class="wrap">
+    <p class="eyebrow">辨误</p>
+    <h2 class="h2">常见说法与史料</h2>
+    <p class="lead">此卷流传久远，介绍文字常有出入。以下几条据《石渠宝笈·初编》与故宫博物院的研究文章订正。</p>
+    <dl class="myths">
+      <div class="myth">
+        <dt>「卷首有宋徽宗瘦金体『千里江山』四字」</dt>
+        <dd><b>不确。</b>《石渠宝笈》著录引首只有梁清标「蕉林收藏」一印，未记任何徽宗题字。画名也不是徽宗所题，而是乾隆朝据乾隆题诗首句「江山千里望无垠」才定名为「千里江山图」。</dd>
+      </div>
+      <div class="myth">
+        <dt>「全卷长约 12 米」</dt>
+        <dd><b>需区分。</b>1191.5 厘米（约 11.92 米）是画心长度；引首、隔水、拖尾另计。按本次所用扫描件的比例推算，含装裱的全卷约 12.7 米。含引首、隔水、拖尾的全卷实测总长，尚未见权威公布。</dd>
+      </div>
+      <div class="myth">
+        <dt>「题跋的金代溥光」</dt>
+        <dd><b>著录之误。</b>《石渠宝笈》称「金溥光」，但其落款「大德七年」是元成宗年号（1303 年）。现代研究一律定为元代高僧溥光。</dd>
+      </div>
+      <div class="myth">
+        <dt>「作者姓王」</dt>
+        <dd><b>出自清初。</b>蔡京跋只写「希孟」，未言姓氏。「王」姓最早来自清初梁清标的外包首题签与宋荦《论画绝句》。另有希孟姓赵（北宋皇族）之说。</dd>
+      </div>
+      <div class="myth">
+        <dt>「半年画成」</dt>
+        <dd><b>原文是「不逾半岁」。</b>蔡京跋作「不逾半岁，乃以此图进」，即不到半年。</dd>
+      </div>
+      <div class="myth">
+        <dt>「政和三年（1113）作」</dt>
+        <dd><b>存疑。</b>蔡京跋只记「政和三年闰四月一日赐」，并未说此图即绘成于该年。故宫博物院的表述是「可能即《千里江山图》卷完成的年代」。</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section-dark" id="exhibition">
+  <div class="wrap">
+    <p class="eyebrow">展讯与资源</p>
+    <h2 class="h2">2017 年故宫大展</h2>
+    <div class="exhibit">
+      <div class="exhibit-main">
+        <h3 class="h3">千里江山——历代青绿山水画特展</h3>
+        <ul class="exhibit-list">
+          <li><span>展期</span>2017 年 9 月 15 日 — 12 月 14 日</li>
+          <li><span>地点</span>故宫博物院午门正殿及东西雁翅楼</li>
+          <li><span>规模</span>分前后两期，共展出文物 86 件（套），10 月 30 日换展</li>
+          <li><span>性质</span>国内第一次系统梳理、展示中国历代青绿山水画发展脉络的特展</li>
+          <li><span>参观</span>不单独售票，凭故宫门票免费参观；9 月 24 日起午门正殿实行发号分时参观，据新华网报道平均等候半小时到一小时</li>
+          <li><span>换展</span>10 月 30 日换展后，《千里江山图》原件撤展，展厅只展出清代摹本（王炳、方琮仿本）</li>
+        </ul>
+      </div>
+      <div class="exhibit-side">
+        <h3 class="h3">数字资源</h3>
+        <ul class="links">
+          <li><a href="https://minghuaji.dpm.org.cn/paint/detail?id=b0a15b3767a5c12089ec45563741112b" target="_blank" rel="noopener">故宫名画记 · 千里江山图</a></li>
+          <li><a href="https://www.dpm.org.cn/collection/paint/228354.html" target="_blank" rel="noopener">故宫博物院藏品总目</a></li>
+          <li><a href="https://www.dpm.org.cn/subject_rivsmounts/qljs/245996.html" target="_blank" rel="noopener">故宫「千里江山」专题页</a></li>
+          <li><a href="https://www.dpm.org.cn/classify_detail/245951.html" target="_blank" rel="noopener">2017 年特展介绍</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/Category:A_Thousand_Li_of_Rivers_and_Mountains" target="_blank" rel="noopener">Wikimedia Commons · 图像来源</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="wrap">
+    <p class="eyebrow">来源</p>
+    <h2 class="h2">参考来源</h2>
+    <ol class="sources">
+      <li>故宫博物院藏品总目「千里江山图」：<a href="https://www.dpm.org.cn/collection/paint/228354.html" target="_blank" rel="noopener">dpm.org.cn/collection/paint/228354.html</a></li>
+      <li>故宫博物院「千里江山」专题页（乾隆御题诗释文、鉴藏印清单）：<a href="https://www.dpm.org.cn/subject_rivsmounts/qljs/245996.html" target="_blank" rel="noopener">dpm.org.cn/subject_rivsmounts/qljs/245996.html</a></li>
+      <li>故宫博物院《故宫博物院院刊》相关研究文章：<a href="https://www.dpm.org.cn/journal/246784.html" target="_blank" rel="noopener">dpm.org.cn/journal/246784.html</a></li>
+      <li>故宫博物院讲座纪要（余辉）：<a href="https://www.dpm.org.cn/learing_detail/246502.html" target="_blank" rel="noopener">dpm.org.cn/learing_detail/246502.html</a></li>
+      <li>《石渠宝笈·初编》卷三十二著录：<a href="https://ctext.org/wiki.pl?chapter=517397&if=en&remap=gb" target="_blank" rel="noopener">ctext.org</a></li>
+      <li>故宫名画记：<a href="https://minghuaji.dpm.org.cn/paint/detail?id=b0a15b3767a5c12089ec45563741112b" target="_blank" rel="noopener">minghuaji.dpm.org.cn</a></li>
+      <li>中国园林博物馆「千里江山图」导赏：<a href="https://pg.js.cn/guide/ChinaGardenMuseum/ancient/A-Thousand-Li-of-Rivers-and-Mountains.html" target="_blank" rel="noopener">pg.js.cn</a></li>
+      <li>新华网关于 2017 年特展排队情况的报道：<a href="https://www.xinhuanet.com/politics/2017-09/25/c_1121716695.htm" target="_blank" rel="noopener">xinhuanet.com</a></li>
+      <li>图像：Wikimedia Commons「Wang Ximeng. A Thousand Li of Rivers and Mountains. (Complete, 51,3x1191,5 cm). 1113. Palace museum, Beijing.jpg」，公有领域。</li>
+    </ol>
+    <p class="footnote">本页文字据上述公开资料整理，题跋释文与异文以《石渠宝笈》与故宫博物院公布文本为准。标有「未证实」「存疑」之处，请勿当作定论引用。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-title">千里江山图 · 数字展卷</p>
+    <p class="footer-text">图像为公有领域扫描件，文字整理自公开资料。本站为非官方的展示页面，与故宫博物院无关。</p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="局部放大" hidden>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">×</button>
+  <figure class="lightbox-fig">
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<script src="js/scroll-data.js"></script>
+<script src="js/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
