@@ -11,7 +11,7 @@
 
   var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var HINT_DEFAULT = "点击左右两侧按钮展卷；点击朱点查看细节";
+  var HINT_DEFAULT = "按住左右两侧按钮持续展卷；点击朱点查看细节";
   var HINT_PICK = "点击画面取色；再次点击「取色」退出";
   var PAN_DURATION = 560;
 
@@ -180,10 +180,6 @@
 
   function panSpan() {
     return Math.max(1, state.trackW - state.stageW);
-  }
-
-  function stepP() {
-    return (state.stageW * 0.85) / panSpan();
   }
 
   function setP(p) {
@@ -446,47 +442,66 @@
   });
 
   function bindEdge(btn, dir) {
-    var holdTimer = 0;
     var repeatRaf = 0;
-    var repeating = false;
+    var active = false;
+    var usedPointer = false;
+    var startT = 0;
+    var lastT = 0;
+    var resetTimer = 0;
 
     function stop() {
-      window.clearTimeout(holdTimer);
+      if (!active) return;
+      active = false;
       window.cancelAnimationFrame(repeatRaf);
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(function () {
+        usedPointer = false;
+      }, 400);
+    }
+
+    function loop(now) {
+      if (!active) return;
+      var dt = now - lastT;
+      lastT = now;
+      var ramp = Math.min(1, (now - startT) / 120);
+      setP(state.p + dir * (state.stageW / panSpan()) * (dt / 2200) * ramp);
+      if ((dir > 0 && state.p >= 1) || (dir < 0 && state.p <= 0)) {
+        stop();
+        return;
+      }
+      repeatRaf = window.requestAnimationFrame(loop);
     }
 
     btn.addEventListener("pointerdown", function (ev) {
       if (ev.button != null && ev.button !== 0) return;
-      stop();
-      holdTimer = window.setTimeout(function () {
-        repeating = true;
-        setAuto(false);
-        cancelAnim();
-        var last = performance.now();
-        (function loop(now) {
-          var dt = now - last;
-          last = now;
-          setP(state.p + dir * stepP() * (dt / 620));
-          if ((dir > 0 && state.p >= 1) || (dir < 0 && state.p <= 0)) {
-            repeating = false;
-            return;
-          }
-          repeatRaf = window.requestAnimationFrame(loop);
-        })(last);
-      }, 360);
+      if (btn.setPointerCapture) {
+        try {
+          btn.setPointerCapture(ev.pointerId);
+        } catch (err) {
+          /* 忽略不支持指针捕获的环境 */
+        }
+      }
+      usedPointer = true;
+      active = true;
+      setAuto(false);
+      cancelAnim();
+      startT = performance.now();
+      lastT = startT;
+      repeatRaf = window.requestAnimationFrame(loop);
     });
 
-    ["pointerup", "pointercancel", "pointerleave"].forEach(function (name) {
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (name) {
       btn.addEventListener(name, stop);
     });
 
     btn.addEventListener("click", function () {
-      if (repeating) {
-        repeating = false;
+      if (usedPointer) {
+        usedPointer = false;
+        window.clearTimeout(resetTimer);
         return;
       }
       setAuto(false);
-      animateTo(currentTargetP() + dir * stepP());
+      animateTo(currentTargetP() + dir * (state.stageW / panSpan()) * 0.25);
     });
   }
 
